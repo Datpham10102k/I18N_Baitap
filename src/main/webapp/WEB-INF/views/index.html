@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="/layout :: head">
+    <title th:text="#{customer.list.title}">Danh sách khách hàng</title>
+
+</head>
+<body>
+<h3 th:text="#{customer.list.title}">Customers</h3>
+
+<div style="text-align:center; padding:10px;">Language:
+    <a href="?lang=en">English</a> |
+    <a href="?lang=vi">Tiếng Việt</a>
+</div>
+
+<div class="add-btn-container">
+    <a class="btn-add" th:href="@{/customers/create}" th:text="#{customer.addNew}"></a>
+</div>
+
+<div class="notify">
+    <div th:if="${success}">
+        <span th:text="${success}"></span>
+    </div>
+</div>
+
+<table id = "customers">
+    <thead>
+    <tr>
+        <th th:text="#{customer.name}">Name</th>
+        <th th:text="#{customer.email}">Email</th>
+        <th th:text="#{customer.address}">Address</th>
+        <th th:text="#{customer.edit}">Edit</th>
+        <th th:text="#{customer.delete}">Delete</th>
+        <th th:text="#{customer.view}">View</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="row,rowStat : ${customers}">
+        <td th:text="${row.getName()}"></td>
+        <td th:text="${row.getEmail()}"></td>
+        <td th:text="${row.getAddress()}"></td>
+        <td><a class="btn-edit" th:href="@{/customers/{id}/edit(id=${row.getId()})}" th:text="#{customer.edit}">edit</a></td>
+        <td><a class="btn-delete"  th:href="@{/customers/{id}/delete(id=${row.getId()})}" th:text="#{customer.delete}">delete</a></td>
+        <td><a class="btn-view" th:href="@{/customers/{id}/view(id=${row.getId()})}" th:text="#{customer.view}">view</a></td>
+    </tr>
+    </tbody>
+</table>
+
+<footer th:replace="/layout :: footer"></footer>
+</body>
+</html>

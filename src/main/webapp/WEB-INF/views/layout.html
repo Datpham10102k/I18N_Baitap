@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:fragment="head">
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Spring Customer</title>
+
+    <style>
+        body {
+            font-family: "Segoe UI", Roboto, sans-serif;
+            background: #f5f7fa;
+            margin: 0;
+            padding: 0;
+        }
+
+        h3 {
+            background: linear-gradient(90deg, #4a90e2, #007bff);
+            color: white;
+            padding: 14px 25px;
+            margin: 0 0 15px 0;
+            border-radius: 0 0 8px 8px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        #customers {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        #customers th {
+            background: #28a745;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-size: 15px;
+        }
+
+        #customers td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        #customers tr:hover {
+            background: #f1f7ff;
+            transition: 0.2s;
+        }
+
+        #customers tr:nth-child(even) {
+            background: #fafafa;
+        }
+
+        input[type=text], input[type=email] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            margin: 8px 0;
+            background: #fff;
+            transition: border-color 0.25s;
+        }
+
+        input[type=text]:focus, input[type=email]:focus {
+            border-color: #4a90e2;
+            outline: none;
+        }
+
+        input[type=submit] {
+            width: 100%;
+            background: linear-gradient(90deg, #4caf50, #43a047);
+            padding: 14px;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        input[type=submit]:hover {
+            background: #3d8b40;
+        }
+
+        #form {
+            width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .notify span {
+            color: #007bff;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .lang-switch {
+            text-align: right;
+            padding: 15px;
+        }
+
+        .lang-switch a {
+            padding: 7px 12px;
+            background: #ffffff;
+            margin-left: 8px;
+            border-radius: 6px;
+            text-decoration: none;
+            color: #333;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .lang-switch a:hover {
+            background: #e8e8e8;
+        }
+
+        footer {
+            margin-top: 20px;
+            text-align: center;
+            padding: 15px;
+            color: #777;
+            font-size: 14px;
+        }
+        .add-btn-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;   /* canh giữa ngang */
+            margin: 25px 0;
+        }
+
+        .btn-add {
+            padding: 12px 25px;
+            background: #4caf50;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            transition: 0.25s;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+        }
+
+        .btn-add:hover {
+            background: #43a047;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.22);
+        }
+
+        .btn-edit {
+            padding: 5px 20px;
+            background: #eddd06;
+            color: #3a3939;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            transition: 0.25s;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+        }
+        .btn-edit:hover {
+            background: #dacb07;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.22);
+        }
+
+        .btn-delete {
+            padding: 5px 20px;
+            background: #d30b0b;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            transition: 0.25s;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+        }
+        .btn-delete:hover {
+            background: #a10d0d;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.22);
+        }
+
+        .btn-view {
+            padding: 5px 20px;
+            background: #ff5405;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            transition: 0.25s;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+        }
+        .btn-view:hover {
+            background: #e83a04;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.22);
+        }
+
+        #detail {
+            padding: 20px;
+            background: #fefefe;
+            border-radius: 10px;
+            max-width: 450px;
+            border: 1px solid #ddd;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+        }
+
+        .cus-detail {
+            margin-bottom: 12px;
+            display: flex;
+            gap: 10px;
+            font-size: 16px;
+        }
+
+        .cus-detail label:first-child {
+            font-weight: 600;
+            width: 80px;
+            color: #444;
+        }
+
+    </style>
+
+</head>
+<body>
+
+
+<footer th:fragment="footer">
+</footer>
+</body>
+</html>

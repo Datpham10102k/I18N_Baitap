@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="/layout :: head">
+    <title>DetailCustomer</title>
+</head>
+<body>
+<h3 th:text="#{customer.view.title}">View Customer</h3>
+<p>
+    <a class="btn-add" th:href="@{/customers}" th:text="#{customer.back}">Back to Customer List</a>
+</p>
+<div id="detail">
+    <div class="cus-detail">
+        <label th:text="#{customer.name}">Name:</label>
+        <label th:text="${customer.name}"></label>
+    </div>
+    <div class="cus-detail">
+        <label th:text="#{customer.email}">Email:</label>
+        <label th:text="${customer.email}"></label>
+    </div>
+    <div class="cus-detail">
+        <label th:text="#{customer.address}">Address:</label>
+        <label th:text="${customer.address}"></label>
+    </div>
+</div>
+<footer th:replace="/layout :: footer"></footer>
+</body>
+</html>
